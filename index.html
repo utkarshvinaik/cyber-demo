@@ -1,141 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Security Demonstration</title>
+function finishDemo() {
 
-<style>
-* { box-sizing: border-box; }
+    lockScreen.style.display = "none";
 
-body {
-    margin: 0;
-    background: #000;
-    color: #00ff41;
-    font-family: Consolas, monospace;
-    overflow: hidden;
-}
+    terminal.style.display = "block";
 
-#terminal {
-    padding: 30px;
-    font-size: 18px;
-    line-height: 1.8;
-}
+    terminal.innerHTML = `
 
-#lockScreen {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #050505;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    z-index: 9999;
-}
+        <div style="
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        ">
 
-.warning {
-    font-size: 42px;
-    font-weight: bold;
-}
+            <div>
 
-#timer {
-    font-size: 70px;
-    margin: 25px;
-}
+                <h1 style="
+                    font-size: 60px;
+                    letter-spacing: 8px;
+                ">
+                    ⚠ ATTACK BY UTKARSH ⚠
+                </h1>
 
-.small {
-    font-size: 16px;
-    opacity: 0.8;
-}
-</style>
-</head>
+                <h2>CYBER SECURITY DEMONSTRATION</h2>
 
-<body>
+                <p>
+                    SYSTEM ACCESS SIMULATION COMPLETED
+                </p>
 
-<div id="terminal"></div>
+                <p style="
+                    margin-top: 40px;
+                    font-size: 14px;
+                    opacity: 0.6;
+                ">
+                    Educational simulation only —
+                    no system files or settings were modified.
+                </p>
 
-<div id="lockScreen">
-    <div>
-        <div class="warning">⚠ ACCESS RESTRICTED ⚠</div>
+            </div>
 
-        <p>SECURITY DEMONSTRATION ACTIVE</p>
+        </div>
+    `;
 
-        <div id="timer">10</div>
-
-        <p>Screen will automatically restore.</p>
-
-        <p class="small">
-            Simulation only — no files or system settings are modified.
-        </p>
-    </div>
-</div>
-
-<script>
-
-const terminal = document.getElementById("terminal");
-
-const messages = [
-    "[+] Initializing security module...",
-    "[+] Establishing secure session...",
-    "[+] Checking browser environment...",
-    "[+] Scanning active session...",
-    "[+] Running vulnerability simulation...",
-    "[!] Security event detected.",
-    "[!] Demonstration payload activated..."
-];
-
-let i = 0;
-
-function printLine() {
-
-    if (i < messages.length) {
-
-        terminal.innerHTML += messages[i] + "<br>";
-        i++;
-
-        setTimeout(printLine, 700);
-
-    } else {
-
-        setTimeout(startDemo, 1000);
-
+    if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
     }
 }
-
-function startDemo() {
-
-    document.getElementById("lockScreen").style.display = "flex";
-
-    let seconds = 10;
-
-    const timer = document.getElementById("timer");
-
-    timer.textContent = seconds;
-
-    const countdown = setInterval(() => {
-
-        seconds--;
-
-        timer.textContent = seconds;
-
-        if (seconds <= 0) {
-
-            clearInterval(countdown);
-
-            document.getElementById("lockScreen").style.display = "none";
-
-            terminal.innerHTML =
-            "<h2>✓ SECURITY DEMONSTRATION COMPLETE</h2>" +
-            "<p>No changes were made to this device.</p>";
-
-        }
-
-    }, 1000);
-}
-
-printLine();
-
-</script>
-
-</body>
-</html>
