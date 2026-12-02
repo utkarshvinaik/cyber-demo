@@ -3,13 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Security Demonstration</title>
+<title>Security Demo</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
-body {
+html, body {
     margin: 0;
+    width: 100%;
+    height: 100%;
     background: #000;
     color: #00ff41;
     font-family: Consolas, "Courier New", monospace;
@@ -17,30 +21,35 @@ body {
 }
 
 /* TERMINAL */
+
 #terminal {
+    position: fixed;
+    inset: 0;
     width: 100vw;
     height: 100vh;
+    background: #000;
     padding: 35px;
     font-size: 18px;
     line-height: 1.8;
 }
 
 #progressContainer {
-    margin-top: 25px;
-    width: 100%;
-    max-width: 700px;
+    width: min(700px, 90vw);
     height: 25px;
     border: 1px solid #00ff41;
+    margin-top: 25px;
 }
 
 #progressBar {
     width: 0%;
     height: 100%;
     background: #00ff41;
-    transition: width 0.3s;
+    transition: width .3s;
 }
 
-/* 40 SECOND VISUAL OVERLAY */
+
+/* 40 SECOND SCREEN */
+
 #lockScreen {
     display: none;
     position: fixed;
@@ -48,102 +57,142 @@ body {
     width: 100vw;
     height: 100vh;
     background: #000;
-    z-index: 999999;
+    z-index: 99999;
+
     align-items: center;
     justify-content: center;
     text-align: center;
+
     padding: 20px;
 }
 
 .warning {
-    font-size: clamp(35px, 6vw, 75px);
+    font-size: clamp(35px, 7vw, 80px);
     font-weight: bold;
     letter-spacing: 6px;
-    animation: blink 0.8s infinite;
-}
 
-#timer {
-    font-size: clamp(90px, 16vw, 180px);
-    font-weight: bold;
-    margin: 25px;
+    animation: blink .8s infinite;
 }
 
 .status {
-    font-size: 22px;
-    letter-spacing: 3px;
+    font-size: clamp(16px, 2vw, 25px);
+    letter-spacing: 4px;
+}
+
+#timer {
+    font-size: clamp(100px, 18vw, 200px);
+    font-weight: bold;
+
+    margin: 20px;
 }
 
 .small {
-    margin-top: 45px;
-    opacity: 0.6;
+    margin-top: 40px;
     font-size: 13px;
+    opacity: .6;
 }
 
+
 /* FINAL SCREEN */
+
 #finalScreen {
     display: none;
+
     position: fixed;
     inset: 0;
+
     width: 100vw;
     height: 100vh;
+
     background: #000;
+
     align-items: center;
     justify-content: center;
+
     text-align: center;
+
     padding: 20px;
 }
 
 .attack {
-    font-size: clamp(40px, 8vw, 90px);
+    font-size: clamp(40px, 9vw, 100px);
+
     font-weight: bold;
+
     letter-spacing: 8px;
-    animation: blink 0.7s infinite;
+
+    animation: blink .7s infinite;
 }
 
+
 @keyframes blink {
-    0%, 50% { opacity: 1; }
-    51%, 100% { opacity: 0.25; }
+
+    0%, 50% {
+        opacity: 1;
+    }
+
+    51%, 100% {
+        opacity: .25;
+    }
 }
+
 </style>
 </head>
 
+
 <body>
 
-<!-- AUTO TERMINAL -->
+
+<!-- TERMINAL -->
+
 <div id="terminal">
 
     <div id="terminalText"></div>
 
     <div id="progressContainer">
+
         <div id="progressBar"></div>
+
     </div>
 
 </div>
 
 
-<!-- VISUAL OVERLAY -->
+
+<!-- 40 SECOND SCREEN -->
+
 <div id="lockScreen">
 
     <div>
 
         <div class="warning">
+
             ⚠ ACCESS RESTRICTED ⚠
+
         </div>
 
         <p class="status">
+
             SECURITY EVENT ACTIVE
+
         </p>
 
         <div id="timer">
+
             40
+
         </div>
 
         <p>
+
             Restoring browser session...
+
         </p>
 
         <p class="small">
+
             SECURITY DEMONSTRATION ACTIVE
+
         </p>
 
     </div>
@@ -151,26 +200,36 @@ body {
 </div>
 
 
-<!-- FINAL SCREEN -->
+
+<!-- FINAL -->
+
 <div id="finalScreen">
 
     <div>
 
         <div class="attack">
+
             ⚠ ATTACK BY UTKARSH ⚠
+
         </div>
 
         <h2>
+
             CYBER SECURITY DEMONSTRATION
+
         </h2>
 
         <p>
+
             SYSTEM ACCESS SIMULATION COMPLETED
+
         </p>
 
         <p class="small">
+
             Educational simulation only —
             no system files or settings were modified.
+
         </p>
 
     </div>
@@ -178,78 +237,94 @@ body {
 </div>
 
 
+
 <script>
 
+
 const terminal =
-    document.getElementById("terminal");
+document.getElementById("terminal");
+
 
 const terminalText =
-    document.getElementById("terminalText");
+document.getElementById("terminalText");
+
 
 const progressBar =
-    document.getElementById("progressBar");
+document.getElementById("progressBar");
+
 
 const lockScreen =
-    document.getElementById("lockScreen");
+document.getElementById("lockScreen");
+
 
 const timer =
-    document.getElementById("timer");
+document.getElementById("timer");
+
 
 const finalScreen =
-    document.getElementById("finalScreen");
+document.getElementById("finalScreen");
+
 
 
 const messages = [
 
-    "[+] Initializing security environment...",
+"[+] Initializing security environment...",
 
-    "[+] Establishing remote session...",
+"[+] Establishing remote session...",
 
-    "[+] Loading security modules...",
+"[+] Loading security modules...",
 
-    "[+] Analyzing browser environment...",
+"[+] Analyzing browser environment...",
 
-    "[+] Running vulnerability simulation...",
+"[+] Running vulnerability simulation...",
 
-    "[+] Scanning active session...",
+"[+] Scanning active session...",
 
-    "[+] Scan progress: 21%",
+"[+] Scan progress: 18%",
 
-    "[+] Scan progress: 47%",
+"[+] Scan progress: 36%",
 
-    "[+] Scan progress: 76%",
+"[+] Scan progress: 57%",
 
-    "[+] Scan progress: 94%",
+"[+] Scan progress: 78%",
 
-    "[!] SECURITY EVENT DETECTED",
+"[+] Scan progress: 96%",
 
-    "[!] SIMULATION PAYLOAD TRIGGERED"
+"[!] SECURITY EVENT DETECTED",
+
+"[!] SIMULATION PAYLOAD TRIGGERED"
 
 ];
 
 
-/* AUTO START WHEN LINK OPENS */
+
+/* =========================
+
+   AUTO START
+
+========================= */
+
 
 window.addEventListener(
-    "load",
-    function () {
+"load",
+function() {
 
-        startTerminal();
+    startTerminal();
 
-    }
-);
+});
 
 
-/*
-   Browsers require a user interaction
-   before entering fullscreen.
 
-   First click anywhere attempts fullscreen.
-*/
+/* =========================
+
+   FIRST CLICK = FULLSCREEN
+
+========================= */
+
 
 document.addEventListener(
-    "click",
-    enterFullscreen
+"click",
+enterFullscreen
 );
 
 
@@ -263,8 +338,8 @@ async function enterFullscreen() {
         ) {
 
             await document
-                .documentElement
-                .requestFullscreen();
+            .documentElement
+            .requestFullscreen();
 
         }
 
@@ -273,7 +348,7 @@ async function enterFullscreen() {
     catch(error) {
 
         console.log(
-            "Fullscreen unavailable."
+            "Fullscreen unavailable"
         );
 
     }
@@ -287,7 +362,13 @@ async function enterFullscreen() {
 }
 
 
-/* FAKE TERMINAL */
+
+/* =========================
+
+   TERMINAL SCAN
+
+========================= */
+
 
 function startTerminal() {
 
@@ -295,105 +376,175 @@ function startTerminal() {
 
 
     const scan =
-        setInterval(function () {
-
-            if (
-                index <
-                messages.length
-            ) {
-
-                terminalText.innerHTML +=
-                    messages[index] +
-                    "<br>";
+    setInterval(function() {
 
 
-                const percentage =
-                    Math.round(
-                        ((index + 1) /
-                        messages.length)
-                        * 100
-                    );
+        if (
+            index <
+            messages.length
+        ) {
 
 
-                progressBar.style.width =
-                    percentage + "%";
+            terminalText.innerHTML +=
+            messages[index] +
+            "<br>";
 
 
-                index++;
+            const percentage =
+            Math.round(
 
-            }
+                ((index + 1) /
+                messages.length)
+                * 100
 
-            else {
-
-                clearInterval(scan);
+            );
 
 
-                setTimeout(
-                    startVisualBlock,
-                    1000
-                );
+            progressBar.style.width =
+            percentage + "%";
 
-            }
 
-        }, 450);
+            index++;
+
+        }
+
+
+        else {
+
+
+            clearInterval(scan);
+
+
+            setTimeout(
+
+                startVisualBlock,
+
+                800
+
+            );
+
+        }
+
+
+    }, 400);
 
 }
 
 
-/* 40 SECOND VISUAL BLOCK */
+
+/* =========================
+
+   40 SECOND SCREEN
+
+========================= */
+
 
 function startVisualBlock() {
 
+
     terminal.style.display =
-        "none";
+    "none";
+
 
     lockScreen.style.display =
-        "flex";
+    "flex";
 
 
     let seconds = 40;
 
+
     timer.textContent =
-        seconds;
+    seconds;
 
 
     const countdown =
-        setInterval(function () {
-
-            seconds--;
-
-            timer.textContent =
-                seconds;
+    setInterval(function() {
 
 
-            if (
-                seconds <= 0
-            ) {
+        seconds--;
 
-                clearInterval(
-                    countdown
-                );
 
-                finishDemo();
+        timer.textContent =
+        seconds;
 
-            }
 
-        }, 1000);
+        if (
+            seconds <= 0
+        ) {
+
+
+            clearInterval(
+                countdown
+            );
+
+
+            finishDemo();
+
+        }
+
+
+    }, 1000);
 
 }
 
 
-/* FINAL MESSAGE */
 
-function finishDemo() {
+/* =========================
+
+   FINAL SCREEN
+
+========================= */
+
+
+async function finishDemo() {
+
 
     lockScreen.style.display =
-        "none";
+    "none";
+
 
     finalScreen.style.display =
-        "flex";
+    "flex";
+
+
+    /*
+
+       Automatically leave
+       real fullscreen after
+       the 40 second demo.
+
+    */
+
+
+    if (
+        document.fullscreenElement
+    ) {
+
+
+        try {
+
+
+            await document
+            .exitFullscreen();
+
+
+        }
+
+
+        catch(error) {
+
+
+            console.log(
+                "Fullscreen exit failed"
+            );
+
+
+        }
+
+    }
 
 }
+
 
 </script>
 
