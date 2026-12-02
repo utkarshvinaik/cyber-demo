@@ -18,7 +18,6 @@ body {
 
 /* TERMINAL */
 #terminal {
-    display: block;
     width: 100vw;
     height: 100vh;
     padding: 35px;
@@ -41,7 +40,7 @@ body {
     transition: width 0.3s;
 }
 
-/* VISUAL BLOCK */
+/* 40 SECOND VISUAL OVERLAY */
 #lockScreen {
     display: none;
     position: fixed;
@@ -110,19 +109,19 @@ body {
 
 <body>
 
-<!-- AUTO START TERMINAL -->
-
+<!-- AUTO TERMINAL -->
 <div id="terminal">
+
     <div id="terminalText"></div>
 
     <div id="progressContainer">
         <div id="progressBar"></div>
     </div>
+
 </div>
 
 
-<!-- 40 SECOND VISUAL SCREEN -->
-
+<!-- VISUAL OVERLAY -->
 <div id="lockScreen">
 
     <div>
@@ -135,7 +134,9 @@ body {
             SECURITY EVENT ACTIVE
         </p>
 
-        <div id="timer">40</div>
+        <div id="timer">
+            40
+        </div>
 
         <p>
             Restoring browser session...
@@ -150,8 +151,7 @@ body {
 </div>
 
 
-<!-- FINAL -->
-
+<!-- FINAL SCREEN -->
 <div id="finalScreen">
 
     <div>
@@ -228,64 +228,133 @@ const messages = [
 ];
 
 
-/* AUTOMATIC START */
+/* AUTO START WHEN LINK OPENS */
 
-window.addEventListener("load", function () {
+window.addEventListener(
+    "load",
+    function () {
 
-    startTerminal();
+        startTerminal();
 
-});
+    }
+);
 
+
+/*
+   Browsers require a user interaction
+   before entering fullscreen.
+
+   First click anywhere attempts fullscreen.
+*/
+
+document.addEventListener(
+    "click",
+    enterFullscreen
+);
+
+
+async function enterFullscreen() {
+
+    try {
+
+        if (
+            !document.fullscreenElement &&
+            document.documentElement.requestFullscreen
+        ) {
+
+            await document
+                .documentElement
+                .requestFullscreen();
+
+        }
+
+    }
+
+    catch(error) {
+
+        console.log(
+            "Fullscreen unavailable."
+        );
+
+    }
+
+
+    document.removeEventListener(
+        "click",
+        enterFullscreen
+    );
+
+}
+
+
+/* FAKE TERMINAL */
 
 function startTerminal() {
 
     let index = 0;
 
-    const scan = setInterval(function () {
 
-        if (index < messages.length) {
+    const scan =
+        setInterval(function () {
 
-            terminalText.innerHTML +=
-                messages[index] + "<br>";
+            if (
+                index <
+                messages.length
+            ) {
 
-            const percentage =
-                Math.round(
-                    ((index + 1) /
-                    messages.length) * 100
+                terminalText.innerHTML +=
+                    messages[index] +
+                    "<br>";
+
+
+                const percentage =
+                    Math.round(
+                        ((index + 1) /
+                        messages.length)
+                        * 100
+                    );
+
+
+                progressBar.style.width =
+                    percentage + "%";
+
+
+                index++;
+
+            }
+
+            else {
+
+                clearInterval(scan);
+
+
+                setTimeout(
+                    startVisualBlock,
+                    1000
                 );
 
-            progressBar.style.width =
-                percentage + "%";
+            }
 
-            index++;
-
-        }
-
-        else {
-
-            clearInterval(scan);
-
-            setTimeout(
-                startVisualBlock,
-                1000
-            );
-
-        }
-
-    }, 450);
+        }, 450);
 
 }
 
 
+/* 40 SECOND VISUAL BLOCK */
+
 function startVisualBlock() {
 
-    terminal.style.display = "none";
+    terminal.style.display =
+        "none";
 
-    lockScreen.style.display = "flex";
+    lockScreen.style.display =
+        "flex";
+
 
     let seconds = 40;
 
-    timer.textContent = seconds;
+    timer.textContent =
+        seconds;
 
 
     const countdown =
@@ -296,9 +365,14 @@ function startVisualBlock() {
             timer.textContent =
                 seconds;
 
-            if (seconds <= 0) {
 
-                clearInterval(countdown);
+            if (
+                seconds <= 0
+            ) {
+
+                clearInterval(
+                    countdown
+                );
 
                 finishDemo();
 
@@ -309,11 +383,15 @@ function startVisualBlock() {
 }
 
 
+/* FINAL MESSAGE */
+
 function finishDemo() {
 
-    lockScreen.style.display = "none";
+    lockScreen.style.display =
+        "none";
 
-    finalScreen.style.display = "flex";
+    finalScreen.style.display =
+        "flex";
 
 }
 
